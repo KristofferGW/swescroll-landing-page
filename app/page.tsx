@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
-import { detectPlatform } from "@/lib/platform";
+import { detectInAppBrowser, detectPlatform } from "@/lib/platform";
 import Analytics from "@/components/Analytics";
+import InAppBrowserNotice from "@/components/InAppBrowserNotice";
 import Hero from "@/components/Hero";
 import HowItWorks from "@/components/HowItWorks";
 import WhyItSticks from "@/components/WhyItSticks";
@@ -14,11 +15,16 @@ export default async function Home() {
   // Server-side UA detection: the right CTA is in the initial HTML, so there
   // is no flash and the page works with JavaScript disabled.
   const requestHeaders = await headers();
-  const platform = detectPlatform(requestHeaders.get("user-agent"));
+  const ua = requestHeaders.get("user-agent");
+  const platform = detectPlatform(ua);
+  // Only iOS visitors get the notice — for Android the hero steers to the
+  // waitlist form, which works fine inside these webviews.
+  const inAppBrowser = platform === "ios" ? detectInAppBrowser(ua) : null;
 
   return (
     <>
-      <Analytics platform={platform} />
+      <Analytics platform={platform} inAppBrowser={inAppBrowser} />
+      <InAppBrowserNotice browser={inAppBrowser} />
       <main>
         <Hero platform={platform} />
         <HowItWorks />

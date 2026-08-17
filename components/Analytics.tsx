@@ -29,9 +29,18 @@ export function capture(event: string, properties?: Record<string, unknown>) {
   getPostHog()?.then((ph) => ph.capture(event, properties));
 }
 
-export default function Analytics({ platform }: { platform: string }) {
+export default function Analytics({
+  platform,
+  inAppBrowser,
+}: {
+  platform: string;
+  inAppBrowser?: string | null;
+}) {
   useEffect(() => {
-    capture("$pageview", { platform });
-  }, [platform]);
+    capture("$pageview", {
+      platform,
+      ...(inAppBrowser ? { in_app_browser: inAppBrowser } : {}),
+    });
+  }, [platform, inAppBrowser]);
   return null;
 }
