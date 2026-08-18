@@ -29,18 +29,30 @@ export function capture(event: string, properties?: Record<string, unknown>) {
   getPostHog()?.then((ph) => ph.capture(event, properties));
 }
 
+// Attaches to every later event in this page session. Both helpers queue on
+// the same promise, so a register() call made before capture() wins the race.
+function register(properties: Record<string, unknown>) {
+  getPostHog()?.then((ph) => ph.register(properties));
+}
+
 export default function Analytics({
   platform,
   inAppBrowser,
+  source,
 }: {
   platform: string;
   inAppBrowser?: string | null;
+  source?: string;
 }) {
   useEffect(() => {
+    // Registered rather than passed per-event so App Store clicks and
+    // waitlist signups carry the source too, not just the pageview.
+    if (source) register({ source });
     capture("$pageview", {
       platform,
       ...(inAppBrowser ? { in_app_browser: inAppBrowser } : {}),
+      ...(source ? { source } : {}),
     });
-  }, [platform, inAppBrowser]);
+  }, [platform, inAppBrowser, source]);
   return null;
 }
