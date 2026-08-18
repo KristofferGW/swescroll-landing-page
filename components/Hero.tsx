@@ -1,9 +1,30 @@
 import Image from "next/image";
 import type { Platform } from "@/lib/platform";
+import { DEFAULT_LOCKED_APP } from "@/lib/sources";
 import AppStoreButton from "./AppStoreButton";
 import WaitlistForm from "./WaitlistForm";
 
-export default function Hero({ platform }: { platform: Platform }) {
+export default function Hero({
+  platform,
+  lockedApp = DEFAULT_LOCKED_APP,
+}: {
+  platform: Platform;
+  lockedApp?: string;
+}) {
+  // The default hero is a capture of the TikTok lock screen, so any other
+  // app name gets the neutral home screen instead — it shows the same
+  // mechanic without naming an app the headline contradicts.
+  const hero =
+    lockedApp === DEFAULT_LOCKED_APP
+      ? {
+          src: "/screenshots/1tiktokislocked.PNG",
+          alt: "Swescroll lock screen: TikTok is locked. Answer Swedish flashcards to earn app time — or spend time you've already earned.",
+        }
+      : {
+          src: "/screenshots/5cantquit.PNG",
+          alt: "Swescroll home screen: apps locked, 40 minutes of earned app time, and a button to spend it and unlock the apps.",
+        };
+
   return (
     <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pb-20 pt-16 md:grid-cols-[1.2fr_1fr] md:pt-24">
       <div>
@@ -11,7 +32,7 @@ export default function Hero({ platform }: { platform: Platform }) {
           Lock your apps. Learn Swedish. Earn your scroll.
         </p>
         <h1 className="font-display text-5xl font-black leading-[1.05] md:text-7xl">
-          TikTok is locked.
+          {lockedApp} is locked.
         </h1>
         <p className="mt-6 max-w-xl text-xl leading-relaxed text-muted md:text-2xl">
           You were going to scroll anyway. Now it pays in Swedish.
@@ -57,8 +78,8 @@ export default function Hero({ platform }: { platform: Platform }) {
 
       <div className="mx-auto w-full max-w-[300px] md:max-w-[340px]">
         <Image
-          src="/screenshots/1tiktokislocked.PNG"
-          alt="Swescroll lock screen: TikTok is locked. Answer Swedish flashcards to earn app time — or spend time you've already earned."
+          src={hero.src}
+          alt={hero.alt}
           width={1170}
           height={2532}
           priority

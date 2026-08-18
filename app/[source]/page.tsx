@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SITE_URL } from "@/lib/config";
 import { isTrafficSource } from "@/lib/sources";
 import LandingPage from "@/components/LandingPage";
 
-// Same content as the home page, so send search engines to the original and
-// keep the attribution URLs out of the index.
+// Kept out of the index rather than canonicalised: Google treats noindex and
+// rel=canonical as contradictory signals, and the risk of a stray noindex
+// being consolidated onto the home page is not worth taking. These URLs are
+// shared on social, where outbound links are nofollow anyway, so there is no
+// meaningful link equity to preserve.
 export const metadata: Metadata = {
-  alternates: { canonical: SITE_URL },
   robots: { index: false, follow: true },
 };
 

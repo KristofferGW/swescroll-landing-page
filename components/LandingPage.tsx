@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { detectInAppBrowser, detectPlatform } from "@/lib/platform";
+import { lockedAppFor } from "@/lib/sources";
 import Analytics from "@/components/Analytics";
 import InAppBrowserNotice from "@/components/InAppBrowserNotice";
 import Hero from "@/components/Hero";
@@ -24,6 +25,7 @@ export default async function LandingPage({ source }: { source?: string }) {
   // Only iOS visitors get the notice — for Android the hero steers to the
   // waitlist form, which works fine inside these webviews.
   const inAppBrowser = platform === "ios" ? detectInAppBrowser(ua) : null;
+  const lockedApp = lockedAppFor(source);
 
   return (
     <>
@@ -34,8 +36,8 @@ export default async function LandingPage({ source }: { source?: string }) {
       />
       <InAppBrowserNotice browser={inAppBrowser} />
       <main>
-        <Hero platform={platform} />
-        <HowItWorks />
+        <Hero platform={platform} lockedApp={lockedApp} />
+        <HowItWorks lockedApp={lockedApp} />
         <WhyItSticks />
         <WhatsInside />
         <PrivacySection />

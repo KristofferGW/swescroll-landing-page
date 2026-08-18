@@ -1,21 +1,29 @@
 import Image from "next/image";
+import { DEFAULT_LOCKED_APP } from "@/lib/sources";
 
 const STEPS = [
   {
     title: "Lock the apps that eat your time",
-    body: "TikTok, Instagram, whatever you choose. Enforced by Apple's Screen Time framework — not willpower.",
+    body: (lockedApp: string) =>
+      `${lockedApp}, Instagram, whatever you choose. Enforced by Apple's Screen Time framework — not willpower.`,
   },
   {
     title: "Answer cards to earn time",
-    body: "One correct card earns 30 seconds inside your locked apps. The rate is yours to change. Time only counts down while you're actually scrolling.",
+    body: () =>
+      "One correct card earns 30 seconds inside your locked apps. The rate is yours to change. Time only counts down while you're actually scrolling.",
   },
   {
     title: "Run out, and the lock returns",
-    body: "Automatically. No grace period, no negotiating with yourself. Reach for the app again and Swedish is standing at the door.",
+    body: () =>
+      "Automatically. No grace period, no negotiating with yourself. Reach for the app again and Swedish is standing at the door.",
   },
 ];
 
-export default function HowItWorks() {
+export default function HowItWorks({
+  lockedApp = DEFAULT_LOCKED_APP,
+}: {
+  lockedApp?: string;
+}) {
   return (
     <section className="mx-auto w-full max-w-6xl px-6 py-20" aria-labelledby="how-heading">
       <h2 id="how-heading" className="font-display text-3xl font-extrabold md:text-5xl">
@@ -41,7 +49,9 @@ export default function HowItWorks() {
                   <h3 className="font-display text-xl font-extrabold">
                     {step.title}
                   </h3>
-                  <p className="mt-2 leading-relaxed text-muted">{step.body}</p>
+                  <p className="mt-2 leading-relaxed text-muted">
+                    {step.body(lockedApp)}
+                  </p>
                 </div>
               </div>
             </li>
