@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 import { detectInAppBrowser, detectPlatform } from "@/lib/platform";
-import { lockedAppFor } from "@/lib/sources";
+import { heroFor, lockedAppFor } from "@/lib/sources";
 import Analytics from "@/components/Analytics";
 import InAppBrowserNotice from "@/components/InAppBrowserNotice";
 import Hero from "@/components/Hero";
@@ -26,6 +26,7 @@ export default async function LandingPage({ source }: { source?: string }) {
   // waitlist form, which works fine inside these webviews.
   const inAppBrowser = platform === "ios" ? detectInAppBrowser(ua) : null;
   const lockedApp = lockedAppFor(source);
+  const hero = heroFor(source);
 
   return (
     <>
@@ -36,7 +37,7 @@ export default async function LandingPage({ source }: { source?: string }) {
       />
       <InAppBrowserNotice browser={inAppBrowser} />
       <main>
-        <Hero platform={platform} lockedApp={lockedApp} />
+        <Hero platform={platform} lockedApp={lockedApp} hero={hero} />
         <HowItWorks lockedApp={lockedApp} />
         <WhyItSticks />
         <WhatsInside />
