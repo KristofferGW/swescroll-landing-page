@@ -27,6 +27,11 @@ export const metadata: Metadata = {
     siteName: "Swescroll",
     type: "website",
   },
+  // Pinterest domain verification. Rendered as
+  // <meta name="p:domain_verify" content="..."/> in <head>.
+  verification: {
+    other: { "p:domain_verify": "93056970ed4018f2d15eb9134cb2eef2" },
+  },
   twitter: {
     card: "summary_large_image",
     title: "Swescroll — Lock your apps. Learn Swedish. Earn your scroll.",
