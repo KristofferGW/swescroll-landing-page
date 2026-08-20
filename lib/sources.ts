@@ -6,13 +6,20 @@ export type TrafficSource = "sophie" | "pinterest";
 export type HeroImage = { src: string; alt: string };
 
 type SourceConfig = {
-  /** App named in the hero headline and the first "how it works" step. */
+  /** App named in the first "how it works" step. Also builds the headline. */
   lockedApp?: string;
+  /** Overrides the headline outright, when naming one app will not do. */
+  headline?: string;
   /** Lock-screen capture for that app. See heroFor() for the fallback. */
   hero?: HeroImage;
 };
 
 export const DEFAULT_LOCKED_APP = "TikTok";
+
+// The default headline names no single app — visitors arrive from many, and
+// "Social media apps" covers all of them. Sources that come from one known
+// app get its name instead, via lockedApp.
+export const DEFAULT_HEADLINE = "Social media apps are locked.";
 
 const DEFAULT_HERO: HeroImage = {
   src: "/screenshots/1tiktokislocked.PNG",
@@ -48,6 +55,16 @@ function configFor(source?: string): SourceConfig {
 
 export function lockedAppFor(source?: string): string {
   return configFor(source).lockedApp ?? DEFAULT_LOCKED_APP;
+}
+
+/**
+ * Kept separate from lockedApp because the two disagree grammatically: one
+ * app is locked, several apps are locked.
+ */
+export function headlineFor(source?: string): string {
+  const config = configFor(source);
+  if (config.headline) return config.headline;
+  return config.lockedApp ? `${config.lockedApp} is locked.` : DEFAULT_HEADLINE;
 }
 
 export function heroFor(source?: string): HeroImage {

@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 import { detectInAppBrowser, detectPlatform } from "@/lib/platform";
-import { heroFor, lockedAppFor } from "@/lib/sources";
+import { headlineFor, heroFor, lockedAppFor } from "@/lib/sources";
 import Analytics from "@/components/Analytics";
 import InAppBrowserNotice from "@/components/InAppBrowserNotice";
 import Hero from "@/components/Hero";
@@ -27,6 +27,7 @@ export default async function LandingPage({ source }: { source?: string }) {
   const inAppBrowser = platform === "ios" ? detectInAppBrowser(ua) : null;
   const lockedApp = lockedAppFor(source);
   const hero = heroFor(source);
+  const headline = headlineFor(source);
 
   return (
     <>
@@ -37,7 +38,7 @@ export default async function LandingPage({ source }: { source?: string }) {
       />
       <InAppBrowserNotice browser={inAppBrowser} />
       <main>
-        <Hero platform={platform} lockedApp={lockedApp} hero={hero} />
+        <Hero platform={platform} headline={headline} hero={hero} />
         <HowItWorks lockedApp={lockedApp} />
         <WhyItSticks />
         <WhatsInside />

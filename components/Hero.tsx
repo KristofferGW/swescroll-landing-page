@@ -1,16 +1,16 @@
 import Image from "next/image";
 import type { Platform } from "@/lib/platform";
-import { DEFAULT_LOCKED_APP, heroFor, type HeroImage } from "@/lib/sources";
+import { DEFAULT_HEADLINE, heroFor, type HeroImage } from "@/lib/sources";
 import AppStoreButton from "./AppStoreButton";
 import WaitlistForm from "./WaitlistForm";
 
 export default function Hero({
   platform,
-  lockedApp = DEFAULT_LOCKED_APP,
+  headline = DEFAULT_HEADLINE,
   hero = heroFor(),
 }: {
   platform: Platform;
-  lockedApp?: string;
+  headline?: string;
   hero?: HeroImage;
 }) {
   return (
@@ -20,7 +20,7 @@ export default function Hero({
           Lock your apps. Learn Swedish. Earn your scroll.
         </p>
         <h1 className="font-display text-5xl font-black leading-[1.05] md:text-7xl">
-          {lockedApp} is locked.
+          {headline}
         </h1>
         <p className="mt-6 max-w-xl text-xl leading-relaxed text-muted md:text-2xl">
           You were going to scroll anyway. Now it pays in Swedish.
