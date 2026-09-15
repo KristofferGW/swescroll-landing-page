@@ -13,6 +13,12 @@ export default function Footer() {
           <Link href="/learn-swedish-fast" className="text-ink hover:text-accent">
             How to learn Swedish fast
           </Link>
+          <Link
+            href="/swedish-language-statistics"
+            className="text-ink hover:text-accent"
+          >
+            Swedish language statistics 2026
+          </Link>
         </nav>
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Tinywave AB</p>

@@ -43,6 +43,17 @@ export const ARTICLES = {
     image: "/learn-swedish-fast/opengraph-image",
     imageAlt: "9 Ways to Learn Swedish Fast (Without Moving to Sweden)",
   },
+  "swedish-language-statistics": {
+    slug: "swedish-language-statistics",
+    title: "Swedish Language Statistics 2026: Speakers, Learners, SFI, Jobs",
+    description:
+      "50+ Swedish language statistics for 2026, every one traced to its primary source: speakers, Duolingo learners, SFI results, immigration, English in Sweden.",
+    publishedTime: "2026-09-15",
+    modifiedTime: "2026-09-15",
+    author: "Swescroll",
+    image: "/swedish-language-statistics/opengraph-image",
+    imageAlt: "Swedish Language Statistics 2026 — verified figures from primary sources",
+  },
 } satisfies Record<string, Article>;
 
 export type ArticleSlug = keyof typeof ARTICLES;

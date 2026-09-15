@@ -9,6 +9,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       priority: 0.8,
     },
+    {
+      url: `${SITE_URL}/swedish-language-statistics`,
+      lastModified: new Date(),
+      priority: 0.8,
+    },
     { url: `${SITE_URL}/privacy`, lastModified: new Date(), priority: 0.3 },
   ];
 }
