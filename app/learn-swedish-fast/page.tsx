@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SITE_URL } from "@/lib/config";
 import {
   ARTICLES,
@@ -18,7 +19,7 @@ export const metadata: Metadata = buildArticleMetadata(article);
 const faq = [
   {
     q: "How long does it take to learn Swedish?",
-    a: "The US Foreign Service Institute puts Swedish in its easiest category for English speakers, at roughly 600 class hours. That is where the “learn Swedish in 3 months” claim gets its honest ceiling: at 90 focused minutes a day you log about 135 hours in three months, which lands a motivated learner at comfortable A2 to functional B1 — real conversations, not fluency. Fluency takes longer for everyone.",
+    a: "The US Foreign Service Institute puts Swedish in its easiest category for English speakers, at 552 to 690 class hours. That is where the “learn Swedish in 3 months” claim gets its honest ceiling: at 90 focused minutes a day you log about 135 hours in three months, which lands a motivated learner at comfortable A2 to functional B1 — real conversations, not fluency. Fluency takes longer for everyone.",
   },
   {
     q: "Is Swedish hard to learn for English speakers?",
@@ -195,6 +196,21 @@ export default function LearnSwedishFastPage() {
           />
 
           <h2>Why Swedish is faster to learn than you think</h2>
+          <p>
+            The US Foreign Service Institute puts Swedish in its easiest
+            category for English speakers, at 552 to 690 class hours, and
+            Sweden ranks 8th of 123 countries for English proficiency. Both
+            figures, with their sources, are on our{" "}
+            <Link
+              href="/swedish-language-statistics"
+              className="text-ink underline decoration-navy-700 underline-offset-2 hover:text-accent"
+            >
+              Swedish language statistics
+            </Link>{" "}
+            page. The short version: the language is close to English, and
+            the people you practise on will understand you even when you get
+            it wrong.
+          </p>
 
           <h3>One verb form for every person</h3>
           <p>
