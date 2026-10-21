@@ -4,10 +4,10 @@ export default function WhyItSticks() {
       className="mx-auto w-full max-w-6xl px-6 py-20"
       aria-labelledby="why-heading"
     >
-      <div className="rounded-3xl border border-navy-700 bg-navy-900/50 p-8 md:p-14">
+      <div className="rounded-3xl border border-hairline bg-raised/60 p-8 md:p-14">
         <h2
           id="why-heading"
-          className="font-display text-3xl font-extrabold md:text-5xl"
+          className="font-display text-3xl font-bold md:text-5xl"
         >
           Same 3 hours. New language.
         </h2>

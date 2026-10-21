@@ -7,7 +7,7 @@ import {
   articleImage,
   buildArticleMetadata,
 } from "@/lib/articles";
-import AppStoreButton from "@/components/AppStoreButton";
+import { StoreButtonPair } from "@/components/StoreButtons";
 import Footer from "@/components/Footer";
 import InAppBrowserNotice from "@/components/InAppBrowserNotice";
 import ArticleAnalytics from "../learn-swedish-fast/ArticleAnalytics";
@@ -40,10 +40,10 @@ function StatItem({ stat }: { stat: Stat }) {
   return (
     <li
       id={stat.id}
-      className="scroll-mt-24 rounded-xl border border-navy-700 bg-navy-800/40 p-4"
+      className="scroll-mt-24 rounded-xl border border-hairline bg-raised/50 p-4"
     >
       <p className="!mt-0 text-ink">
-        <strong className="font-display text-lg text-accent">
+        <strong className="font-display text-lg text-glow">
           {stat.figure}
         </strong>{" "}
         {stat.text}
@@ -52,7 +52,7 @@ function StatItem({ stat }: { stat: Stat }) {
         Source:{" "}
         <a
           href={stat.source.url}
-          className="underline decoration-navy-700 underline-offset-2 hover:text-accent"
+          className="underline decoration-hairline underline-offset-2 hover:text-glow"
           target="_blank"
           rel="noopener"
         >
@@ -117,10 +117,10 @@ export default function SwedishLanguageStatisticsPage() {
         }}
       />
       <main className="mx-auto w-full max-w-3xl px-6 py-16">
-        <Link href="/" className="text-sm text-muted hover:text-accent">
+        <Link href="/" className="text-sm text-muted hover:text-glow">
           ← swescroll.com
         </Link>
-        <h1 className="mt-6 font-display text-4xl font-black leading-tight md:text-5xl">
+        <h1 className="mt-6 font-display text-4xl font-bold leading-tight md:text-5xl">
           Swedish Language Statistics 2026
         </h1>
         <p className="mt-4 text-lg text-muted">
@@ -133,10 +133,10 @@ export default function SwedishLanguageStatisticsPage() {
           {formatDate(LAST_VERIFIED)} · {sources.length} primary sources
         </p>
 
-        <article className="leading-relaxed text-muted [&_h2]:mt-14 [&_h2]:scroll-mt-24 [&_h2]:font-display [&_h2]:text-3xl [&_h2]:font-extrabold [&_h2]:text-ink [&_h3]:mt-8 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-ink [&_p]:mt-4 [&_strong]:text-ink">
+        <article className="leading-relaxed text-muted [&_h2]:mt-14 [&_h2]:scroll-mt-24 [&_h2]:font-display [&_h2]:text-3xl [&_h2]:font-bold [&_h2]:text-ink [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-ink [&_p]:mt-4 [&_strong]:text-ink">
           <section
             aria-labelledby="key-takeaways"
-            className="mt-10 rounded-2xl border border-accent/40 bg-navy-800/60 p-6"
+            className="mt-10 rounded-2xl border border-glow/40 bg-raised/70 p-6"
           >
             <h2
               id="key-takeaways"
@@ -147,10 +147,10 @@ export default function SwedishLanguageStatisticsPage() {
             <ul className="mt-4 space-y-3">
               {takeaways.map((stat) => (
                 <li key={stat.id} className="flex gap-3">
-                  <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                  <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-glow" />
                   <span>
-                    <a href={`#${stat.id}`} className="text-ink hover:text-accent">
-                      <strong className="text-accent">{stat.figure}</strong>{" "}
+                    <a href={`#${stat.id}`} className="text-ink hover:text-glow">
+                      <strong className="text-glow">{stat.figure}</strong>{" "}
                       {stat.text}
                     </a>{" "}
                     <span className="text-xs">({stat.source.publisher})</span>
@@ -161,29 +161,29 @@ export default function SwedishLanguageStatisticsPage() {
           </section>
 
           <nav aria-label="Contents" className="mt-10">
-            <p className="!mt-0 font-display text-sm font-bold uppercase tracking-wider text-ink">
+            <p className="!mt-0 text-sm font-bold uppercase tracking-wider text-ink">
               On this page
             </p>
             <ol className="mt-3 list-decimal space-y-1 pl-6 text-sm">
               {SECTIONS.map((section) => (
                 <li key={section.id}>
-                  <a href={`#${section.id}`} className="hover:text-accent">
+                  <a href={`#${section.id}`} className="hover:text-glow">
                     {section.question}
                   </a>
                 </li>
               ))}
               <li>
-                <a href="#how-to-cite" className="hover:text-accent">
+                <a href="#how-to-cite" className="hover:text-glow">
                   How to cite this page
                 </a>
               </li>
               <li>
-                <a href="#methodology" className="hover:text-accent">
+                <a href="#methodology" className="hover:text-glow">
                   Methodology
                 </a>
               </li>
               <li>
-                <a href="#sources" className="hover:text-accent">
+                <a href="#sources" className="hover:text-glow">
                   All sources
                 </a>
               </li>
@@ -209,7 +209,7 @@ export default function SwedishLanguageStatisticsPage() {
             number, and to this page if you used our compilation. A ready-made
             reference:
           </p>
-          <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-xl border border-navy-700 bg-navy-900 p-4 text-sm text-ink">
+          <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-xl border border-hairline bg-raised p-4 text-sm text-ink">
             {`Swescroll (${article.publishedTime.slice(0, 4)}). Swedish Language Statistics ${article.publishedTime.slice(0, 4)}. ${PAGE_URL} (accessed ${formatDate(LAST_VERIFIED)}).`}
           </pre>
           <p>
@@ -243,7 +243,7 @@ export default function SwedishLanguageStatisticsPage() {
           </p>
           <p>
             Found an error, or a newer primary figure? Email{" "}
-            <a href="mailto:info@tinywave.io" className="text-ink hover:text-accent">
+            <a href="mailto:info@tinywave.io" className="text-ink hover:text-glow">
               info@tinywave.io
             </a>{" "}
             and we will fix it and credit you.
@@ -257,7 +257,7 @@ export default function SwedishLanguageStatisticsPage() {
                 {source.title ? `, ${source.title}` : ""} ({source.date}).{" "}
                 <a
                   href={source.url}
-                  className="break-all text-ink underline decoration-navy-700 underline-offset-2 hover:text-accent"
+                  className="break-all text-ink underline decoration-hairline underline-offset-2 hover:text-glow"
                   target="_blank"
                   rel="noopener"
                 >
@@ -269,16 +269,14 @@ export default function SwedishLanguageStatisticsPage() {
 
           <h2>About Swescroll</h2>
           <p>
-            Swescroll is an iPhone app that locks the apps you choose — TikTok,
-            Instagram, whatever eats your time — behind Swedish flashcards.
-            Every correct card earns app time, across 8,400+ words from A1 to
-            C2. We built this page because we kept needing these numbers
+            Swescroll is an app for iPhone and Android that locks the apps
+            you choose — TikTok, Instagram, whatever eats your time — behind
+            Swedish flashcards. Every correct card earns app time, across
+            8,400+ words from A1 to C2. We built this page because we kept needing these numbers
             ourselves and could not find them in one verified place.
           </p>
           <p className="!mt-8">
-            <AppStoreButton variant="secondary" location="stats_closing">
-              Get Swescroll on the App Store →
-            </AppStoreButton>
+            <StoreButtonPair variant="secondary" location="stats_closing" />
           </p>
         </article>
       </main>

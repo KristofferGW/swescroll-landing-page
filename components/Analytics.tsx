@@ -31,7 +31,7 @@ export function capture(event: string, properties?: Record<string, unknown>) {
 
 // Attaches to every later event in this page session. Both helpers queue on
 // the same promise, so a register() call made before capture() wins the race.
-function register(properties: Record<string, unknown>) {
+export function register(properties: Record<string, unknown>) {
   getPostHog()?.then((ph) => ph.register(properties));
 }
 

@@ -21,7 +21,7 @@ export default function PrivacySection() {
     >
       <h2
         id="privacy-heading"
-        className="font-display text-3xl font-extrabold md:text-5xl"
+        className="font-display text-3xl font-bold md:text-5xl"
       >
         Your scrolling is your business.
       </h2>
@@ -29,9 +29,9 @@ export default function PrivacySection() {
         {POINTS.map((p) => (
           <div
             key={p.title}
-            className="rounded-3xl border border-navy-700 bg-navy-900/50 p-7"
+            className="rounded-3xl border border-hairline bg-raised/60 p-7"
           >
-            <h3 className="font-display text-xl font-extrabold">{p.title}</h3>
+            <h3 className="text-xl font-bold">{p.title}</h3>
             <p className="mt-2 leading-relaxed text-muted">{p.body}</p>
           </div>
         ))}

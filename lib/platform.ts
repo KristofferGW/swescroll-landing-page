@@ -2,7 +2,7 @@ export type Platform = "ios" | "android" | "unknown";
 export type InAppBrowser = "tiktok" | "instagram";
 
 // iPadOS Safari reports as macOS, so iPads land in "unknown" — that's fine,
-// the app is iPhone-only and "unknown" still leads with the App Store link.
+// "unknown" shows both store buttons rather than guessing wrong.
 export function detectPlatform(ua: string | null): Platform {
   if (!ua) return "unknown";
   if (/iPhone|iPod/i.test(ua)) return "ios";

@@ -1,15 +1,44 @@
 @import "tailwindcss";
 
+/*
+ * Kvällsljus — the app's graphic profile, ported from
+ * ../swescroll/design/STYLE.md and App/DesignSystem.swift. The values are
+ * the same hexes the app ships; keep them in step when the app's change.
+ *
+ * Three rules carry over: the Swedish word is the hero (Fraunces, the one
+ * display face), yellow is only the thing to tap next, and earned time is
+ * always mint.
+ */
 @theme inline {
-  --color-navy-950: #030a1a;
-  --color-navy-900: #051233;
-  --color-navy-800: #0a1c46;
-  --color-navy-700: #12275a;
-  --color-accent: #ffcc00;
-  --color-ink: #f4f6fb;
-  --color-muted: #9aa7c7;
+  /* Surfaces */
+  --color-base: #15110e; /* the evening room, warm near-black */
+  --color-raised: #221b17; /* cards, panels, chips */
+  --color-raised-edge: #0b0907; /* the physical edge under a raised face */
+  --color-hairline: rgb(255 255 255 / 0.1);
+
+  /* Ink */
+  --color-ink: #fff4e6;
+  --color-muted: #d0c7bb; /* ink at 80 % over the base — the floor for text */
+  --color-ink-dark: #221a14; /* text on yellow, mint, coral and havre */
+
+  /* Meaning */
+  --color-action: #ffc93c; /* rule 2: only the next thing to tap */
+  --color-action-edge: #bf8a00; /* the face darkened, under a pressable button */
+  --color-time: #5ed39b; /* rule 3: earned time, and "right" */
+  --color-miss: #ff8a73; /* a miss — a soft coral, never alarm red */
+  --color-glow: #ff9f5a; /* lamp glow, streak flame, warm highlight */
+
+  /* Posters: a card is one flat colour, never a gradient */
+  --color-falurod: #8e2e1e;
+  --color-granskog: #1f4d3b;
+  --color-sommarnatt: #4a3a6e;
+  --color-havre: #e9dcc0;
+  --color-fjallbla: #2a5472;
+  --color-lingon: #8c2240;
+  --color-skargard: #1c5a5b;
+
   --font-sans: var(--font-geist-sans);
-  --font-display: var(--font-nunito);
+  --font-display: var(--font-fraunces);
 }
 
 html {
@@ -33,9 +62,19 @@ html {
   }
 }
 
+/*
+ * KvallBackdrop: the base with the lamp glow above it. The app paints a
+ * radial gradient from the top edge; here it is fixed, so the glow stays at
+ * the top of the window rather than scrolling away with the hero.
+ */
 body {
-  background-color: #030a1a;
-  background-image: linear-gradient(180deg, #030a1a 0%, #051233 55%, #030a1a 100%);
+  background-color: #15110e;
+  background-image: radial-gradient(
+    80rem 32rem at 50% 0,
+    rgb(255 159 90 / 0.12),
+    transparent 70%
+  );
+  background-attachment: fixed;
   color: var(--color-ink);
   font-family: var(--font-sans), system-ui, sans-serif;
 }

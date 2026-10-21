@@ -1,4 +1,6 @@
 import { ImageResponse } from "next/og";
+import { BACKDROP, KV } from "@/lib/kvallsljus";
+import { OG_DISPLAY, OG_FONTS, OG_SANS } from "@/lib/og-font";
 
 export const alt =
   "Swedish Language Statistics 2026 — verified figures from primary sources";
@@ -16,9 +18,9 @@ export default function OgImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "linear-gradient(135deg, #030A1A 0%, #051233 100%)",
-          color: "#F4F6FB",
-          fontFamily: "sans-serif",
+          background: BACKDROP,
+          color: KV.ink,
+          fontFamily: OG_SANS,
         }}
       >
         <div
@@ -27,7 +29,7 @@ export default function OgImage() {
             fontWeight: 700,
             letterSpacing: "0.18em",
             textTransform: "uppercase",
-            color: "#FFCC00",
+            color: KV.glow,
           }}
         >
           Updated for 2026
@@ -38,7 +40,8 @@ export default function OgImage() {
             display: "flex",
             flexDirection: "column",
             fontSize: 84,
-            fontWeight: 800,
+            fontWeight: 700,
+            fontFamily: OG_DISPLAY,
             lineHeight: 1.08,
           }}
         >
@@ -49,7 +52,7 @@ export default function OgImage() {
           style={{
             marginTop: 28,
             fontSize: 38,
-            color: "#9AA7C7",
+            color: KV.muted,
             maxWidth: 980,
           }}
         >
@@ -67,20 +70,20 @@ export default function OgImage() {
           <div
             style={{
               display: "flex",
-              background: "#FFCC00",
-              color: "#030A1A",
-              borderRadius: 999,
+              background: KV.action,
+              color: KV.inkDark,
+              borderRadius: 16,
               padding: "18px 40px",
               fontSize: 32,
-              fontWeight: 800,
+              fontWeight: 700,
             }}
           >
             Swescroll
           </div>
-          <div style={{ fontSize: 30, color: "#9AA7C7" }}>swescroll.com</div>
+          <div style={{ fontSize: 30, color: KV.muted }}>swescroll.com</div>
         </div>
       </div>
     ),
-    size,
+    { ...size, fonts: OG_FONTS },
   );
 }

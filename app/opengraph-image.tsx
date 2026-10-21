@@ -1,4 +1,6 @@
 import { ImageResponse } from "next/og";
+import { BACKDROP, KV } from "@/lib/kvallsljus";
+import { OG_DISPLAY, OG_FONTS, OG_SANS } from "@/lib/og-font";
 
 export const alt =
   "Swescroll — Lock your apps. Learn Swedish. Earn your scroll.";
@@ -16,9 +18,9 @@ export default function OgImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "linear-gradient(135deg, #030A1A 0%, #051233 100%)",
-          color: "#F4F6FB",
-          fontFamily: "sans-serif",
+          background: BACKDROP,
+          color: KV.ink,
+          fontFamily: OG_SANS,
         }}
       >
         <div
@@ -27,7 +29,7 @@ export default function OgImage() {
             fontWeight: 700,
             letterSpacing: "0.18em",
             textTransform: "uppercase",
-            color: "#FFCC00",
+            color: KV.glow,
           }}
         >
           Lock your apps. Learn Swedish. Earn your scroll.
@@ -36,7 +38,8 @@ export default function OgImage() {
           style={{
             marginTop: 36,
             fontSize: 104,
-            fontWeight: 800,
+            fontWeight: 700,
+            fontFamily: OG_DISPLAY,
             lineHeight: 1.05,
           }}
         >
@@ -46,7 +49,7 @@ export default function OgImage() {
           style={{
             marginTop: 28,
             fontSize: 40,
-            color: "#9AA7C7",
+            color: KV.muted,
             maxWidth: 900,
           }}
         >
@@ -63,22 +66,22 @@ export default function OgImage() {
           <div
             style={{
               display: "flex",
-              background: "#FFCC00",
-              color: "#030A1A",
-              borderRadius: 999,
+              background: KV.action,
+              color: KV.inkDark,
+              borderRadius: 16,
               padding: "18px 40px",
               fontSize: 32,
-              fontWeight: 800,
+              fontWeight: 700,
             }}
           >
             Swescroll
           </div>
-          <div style={{ fontSize: 30, color: "#9AA7C7" }}>
-            8,400+ words · A1 to C2 · iPhone
+          <div style={{ fontSize: 30, color: KV.muted }}>
+            8,400+ words · A1 to C2 · iPhone & Android
           </div>
         </div>
       </div>
     ),
-    size,
+    { ...size, fonts: OG_FONTS },
   );
 }

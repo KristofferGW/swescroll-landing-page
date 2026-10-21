@@ -14,6 +14,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       priority: 0.8,
     },
+    {
+      url: `${SITE_URL}/subway-noise-poll`,
+      lastModified: new Date(),
+      priority: 0.6,
+    },
+    {
+      url: `${SITE_URL}/citizenship-test`,
+      lastModified: new Date(),
+      priority: 0.8,
+    },
     { url: `${SITE_URL}/privacy`, lastModified: new Date(), priority: 0.3 },
   ];
 }

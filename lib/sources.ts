@@ -36,13 +36,11 @@ const APP_NEUTRAL_HERO: HeroImage = {
 
 export const TRAFFIC_SOURCES: Record<TrafficSource, SourceConfig> = {
   sophie: {},
-  pinterest: {
-    lockedApp: "Pinterest",
-    hero: {
-      src: "/screenshots/pinterest_hero.PNG",
-      alt: "Swescroll lock screen: Pinterest is locked by Swescroll. Answer Swedish flashcards to earn app time — or spend time you've already earned.",
-    },
-  },
+  // No Pinterest capture of the current lock screen yet, so this falls back
+  // to the home screen, which names no app (see heroFor). Drop a
+  // pinterest_hero.PNG in public/screenshots and add `hero` back when there
+  // is one.
+  pinterest: { lockedApp: "Pinterest" },
 };
 
 export function isTrafficSource(value: string): value is TrafficSource {

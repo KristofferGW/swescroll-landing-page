@@ -47,13 +47,13 @@ export default function InAppBrowserNotice({
     <div className="fixed inset-x-3 top-3 z-50 mx-auto max-w-xl animate-[notice-in_0.45s_ease-out] motion-reduce:animate-none">
       <div
         role="status"
-        className="flex items-start gap-3.5 rounded-2xl border border-accent/40 bg-navy-900/95 p-4 pr-3 shadow-2xl shadow-black/60 backdrop-blur"
+        className="flex items-start gap-3.5 rounded-2xl border border-glow/40 bg-raised/95 p-4 pr-3 shadow-2xl shadow-black/60 backdrop-blur"
       >
         <span
           aria-hidden="true"
-          className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-accent/15"
+          className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-glow/15"
         >
-          <svg width="16" height="4" viewBox="0 0 16 4" fill="#FFCC00">
+          <svg width="16" height="4" viewBox="0 0 16 4" fill="#FFC93C">
             <circle cx="2" cy="2" r="1.7" />
             <circle cx="8" cy="2" r="1.7" />
             <circle cx="14" cy="2" r="1.7" />
@@ -64,7 +64,7 @@ export default function InAppBrowserNotice({
             {copy.name} can&apos;t open the App&nbsp;Store.
           </span>{" "}
           Tap{" "}
-          <span className="inline-flex h-5 min-w-7 items-center justify-center rounded-md border border-muted/40 align-text-bottom font-semibold text-ink">
+          <span className="inline-flex h-5 min-w-7 items-center justify-center rounded-md border border-ink/25 align-text-bottom font-semibold text-ink">
             ⋯
           </span>{" "}
           at the top right and choose{" "}

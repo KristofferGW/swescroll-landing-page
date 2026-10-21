@@ -54,6 +54,19 @@ export const ARTICLES = {
     image: "/swedish-language-statistics/opengraph-image",
     imageAlt: "Swedish Language Statistics 2026 — verified figures from primary sources",
   },
+  "subway-noise-poll": {
+    slug: "subway-noise-poll",
+    title:
+      "We Asked Sweden What Volume the Subway Should Be. Silence Won. (A Joke Poll)",
+    description:
+      "A made-up poll of 2,412 imaginary Swedes on tunnelbana noise. Knäpptyst — dead silent — won with 61%. Satire, plus the real Swedish silence vocabulary.",
+    publishedTime: "2026-10-20",
+    modifiedTime: "2026-10-20",
+    author: "Swescroll",
+    image: "/subway-noise-poll/opengraph-image",
+    imageAlt:
+      "Poll: how loud should the Swedish subway be? 61% voted knäpptyst — dead silent",
+  },
 } satisfies Record<string, Article>;
 
 export type ArticleSlug = keyof typeof ARTICLES;

@@ -1,17 +1,21 @@
 import { ImageResponse } from "next/og";
+import { BACKDROP, KV } from "@/lib/kvallsljus";
+import { OG_DISPLAY, OG_FONTS, OG_SANS } from "@/lib/og-font";
 
 // Vertical 1000x1500 pin images for the "Learn Swedish Fast" article,
 // generated at build time so Pinterest gets real PNGs at stable URLs.
 
 export const PIN_SIZE = { width: 1000, height: 1500 };
 
+// Kvällsljus (lib/kvallsljus.ts). Yellow stays on the Swescroll chip — the
+// one thing to tap — so kickers, numbers and bullets take the warm glow.
 const colors = {
-  bg: "linear-gradient(160deg, #030A1A 0%, #0A1C46 55%, #051233 100%)",
-  ink: "#F4F6FB",
-  muted: "#9AA7C7",
-  accent: "#FFCC00",
-  card: "#0A1C46",
-  border: "#12275A",
+  bg: BACKDROP,
+  ink: KV.ink,
+  muted: KV.muted,
+  accent: KV.glow,
+  card: KV.raised,
+  border: KV.hairline,
 };
 
 function Frame({ children }: { children: React.ReactNode }) {
@@ -26,7 +30,7 @@ function Frame({ children }: { children: React.ReactNode }) {
         padding: "72px 64px",
         background: colors.bg,
         color: colors.ink,
-        fontFamily: "sans-serif",
+        fontFamily: OG_SANS,
       }}
     >
       {children}
@@ -40,12 +44,12 @@ function Brand() {
       <div
         style={{
           display: "flex",
-          background: colors.accent,
-          color: "#030A1A",
-          borderRadius: 999,
+          background: KV.action,
+          color: KV.inkDark,
+          borderRadius: 16,
           padding: "14px 32px",
           fontSize: 30,
-          fontWeight: 800,
+          fontWeight: 700,
         }}
       >
         Swescroll
@@ -72,7 +76,7 @@ export function heroPin() {
           padding: "64px",
           background: colors.bg,
           color: colors.ink,
-          fontFamily: "sans-serif",
+          fontFamily: OG_SANS,
         }}
       >
         <div
@@ -100,7 +104,8 @@ export function heroPin() {
               display: "flex",
               marginTop: 8,
               fontSize: 340,
-              fontWeight: 800,
+              fontWeight: 700,
+              fontFamily: OG_DISPLAY,
               lineHeight: 0.95,
               color: colors.accent,
             }}
@@ -112,7 +117,8 @@ export function heroPin() {
               display: "flex",
               marginTop: 8,
               fontSize: 124,
-              fontWeight: 800,
+              fontWeight: 700,
+              fontFamily: OG_DISPLAY,
               lineHeight: 1.05,
             }}
           >
@@ -133,7 +139,7 @@ export function heroPin() {
         <Brand />
       </div>
     ),
-    PIN_SIZE,
+    { ...PIN_SIZE, fonts: OG_FONTS },
   );
 }
 
@@ -152,7 +158,7 @@ function V2Row({
         display: "flex",
         flexDirection: "column",
         background: colors.card,
-        border: `3px solid ${wrong ? "#B3405A" : colors.border}`,
+        border: `3px solid ${wrong ? KV.miss : colors.border}`,
         borderRadius: 28,
         padding: "34px 40px",
       }}
@@ -161,8 +167,8 @@ function V2Row({
         style={{
           display: "flex",
           fontSize: 52,
-          fontWeight: 800,
-          color: wrong ? "#E58BA0" : colors.ink,
+          fontWeight: 700,
+          color: wrong ? KV.miss : colors.ink,
           textDecoration: wrong ? "line-through" : "none",
         }}
       >
@@ -179,12 +185,12 @@ function V2Row({
         <div
           style={{
             display: "flex",
-            background: wrong ? "#B3405A" : colors.accent,
-            color: wrong ? "#F4F6FB" : "#030A1A",
+            background: wrong ? KV.miss : KV.time,
+            color: KV.inkDark,
             borderRadius: 999,
             padding: "4px 18px",
             fontSize: 26,
-            fontWeight: 800,
+            fontWeight: 700,
           }}
         >
           {wrong ? "FEL" : "RÄTT"}
@@ -193,7 +199,7 @@ function V2Row({
           style={{
             display: "flex",
             fontSize: 32,
-            color: wrong ? "#E58BA0" : colors.muted,
+            color: wrong ? KV.miss : colors.muted,
           }}
         >
           {note}
@@ -225,7 +231,8 @@ export function v2Pin() {
               display: "flex",
               marginTop: 20,
               fontSize: 84,
-              fontWeight: 800,
+              fontWeight: 700,
+              fontFamily: OG_DISPLAY,
               lineHeight: 1.1,
             }}
           >
@@ -261,7 +268,7 @@ export function v2Pin() {
         <Brand />
       </Frame>
     ),
-    PIN_SIZE,
+    { ...PIN_SIZE, fonts: OG_FONTS },
   );
 }
 
@@ -289,17 +296,17 @@ function ScheduleBlock({
         <div
           style={{
             display: "flex",
-            background: colors.accent,
-            color: "#030A1A",
+            background: KV.time,
+            color: KV.inkDark,
             borderRadius: 999,
             padding: "8px 24px",
             fontSize: 30,
-            fontWeight: 800,
+            fontWeight: 700,
           }}
         >
           {time}
         </div>
-        <div style={{ display: "flex", fontSize: 44, fontWeight: 800 }}>
+        <div style={{ display: "flex", fontSize: 44, fontWeight: 700 }}>
           {title}
         </div>
       </div>
@@ -346,7 +353,8 @@ export function schedulePin() {
               display: "flex",
               marginTop: 20,
               fontSize: 84,
-              fontWeight: 800,
+              fontWeight: 700,
+              fontFamily: OG_DISPLAY,
               lineHeight: 1.1,
             }}
           >
@@ -382,7 +390,7 @@ export function schedulePin() {
         <Brand />
       </Frame>
     ),
-    PIN_SIZE,
+    { ...PIN_SIZE, fonts: OG_FONTS },
   );
 }
 
@@ -417,7 +425,8 @@ export function checklistPin() {
               display: "flex",
               marginTop: 20,
               fontSize: 84,
-              fontWeight: 800,
+              fontWeight: 700,
+              fontFamily: OG_DISPLAY,
               lineHeight: 1.1,
             }}
           >
@@ -464,6 +473,6 @@ export function checklistPin() {
         <Brand />
       </Frame>
     ),
-    PIN_SIZE,
+    { ...PIN_SIZE, fonts: OG_FONTS },
   );
 }

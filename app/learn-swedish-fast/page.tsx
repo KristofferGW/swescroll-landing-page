@@ -7,7 +7,7 @@ import {
   articleImage,
   buildArticleMetadata,
 } from "@/lib/articles";
-import AppStoreButton from "@/components/AppStoreButton";
+import { StoreButtonPair } from "@/components/StoreButtons";
 import Footer from "@/components/Footer";
 import InAppBrowserNotice from "@/components/InAppBrowserNotice";
 import ArticleAnalytics from "./ArticleAnalytics";
@@ -73,7 +73,7 @@ const cognates = [
 
 function Callout({ children }: { children: React.ReactNode }) {
   return (
-    <aside className="my-8 rounded-2xl border border-navy-700 bg-navy-800/60 p-6 leading-relaxed">
+    <aside className="my-8 rounded-2xl border border-hairline bg-raised/70 p-6 leading-relaxed">
       {children}
     </aside>
   );
@@ -103,7 +103,7 @@ function PinImage({
       loading="lazy"
       data-pin-description={pinDescription}
       data-pin-url={`${SITE_URL}/learn-swedish-fast`}
-      className={`mx-auto my-10 h-auto w-full rounded-2xl border border-navy-700 ${maxWidthClass}`}
+      className={`mx-auto my-10 h-auto w-full rounded-2xl border border-hairline ${maxWidthClass}`}
     />
   );
 }
@@ -149,10 +149,10 @@ export default function LearnSwedishFastPage() {
         }}
       />
       <main className="mx-auto w-full max-w-3xl px-6 py-16">
-        <a href="/" className="text-sm text-muted hover:text-accent">
+        <a href="/" className="text-sm text-muted hover:text-glow">
           ← swescroll.com
         </a>
-        <h1 className="mt-6 font-display text-4xl font-black leading-tight md:text-5xl">
+        <h1 className="mt-6 font-display text-4xl font-bold leading-tight md:text-5xl">
           9 Ways to Learn Swedish Fast (Without Moving to Sweden)
         </h1>
         <p className="mt-3 text-sm text-muted">
@@ -160,7 +160,7 @@ export default function LearnSwedishFastPage() {
         </p>
 
         <article
-          className="leading-relaxed text-muted [&_h2]:mt-14 [&_h2]:font-display [&_h2]:text-3xl [&_h2]:font-extrabold [&_h2]:text-ink [&_h3]:mt-8 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-ink [&_p]:mt-4 [&_strong]:text-ink"
+          className="leading-relaxed text-muted [&_h2]:mt-14 [&_h2]:font-display [&_h2]:text-3xl [&_h2]:font-bold [&_h2]:text-ink [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-ink [&_p]:mt-4 [&_strong]:text-ink"
         >
           <p>
             Most English speakers who stall on Swedish don&apos;t stall because
@@ -203,7 +203,7 @@ export default function LearnSwedishFastPage() {
             figures, with their sources, are on our{" "}
             <Link
               href="/swedish-language-statistics"
-              className="text-ink underline decoration-navy-700 underline-offset-2 hover:text-accent"
+              className="text-ink underline decoration-hairline underline-offset-2 hover:text-glow"
             >
               Swedish language statistics
             </Link>{" "}
@@ -383,9 +383,7 @@ export default function LearnSwedishFastPage() {
             problem, because the scroll itself becomes the vocabulary session.
           </p>
           <p className="!mt-6">
-            <AppStoreButton variant="secondary" location="article_dead_time">
-              Get Swescroll on the App Store →
-            </AppStoreButton>
+            <StoreButtonPair variant="secondary" location="article_dead_time" />
           </p>
 
           <h3>The evening block: 30 minutes input, one output task</h3>
@@ -406,7 +404,7 @@ export default function LearnSwedishFastPage() {
           <div className="mt-6 overflow-x-auto">
             <table className="w-full min-w-[560px] border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-navy-700 font-display text-ink">
+                <tr className="border-b border-hairline font-display text-ink">
                   <th className="py-3 pr-4 font-bold">Day</th>
                   <th className="py-3 pr-4 font-bold">What you can say</th>
                   <th className="py-3 pr-4 font-bold">What you can understand</th>
@@ -414,8 +412,8 @@ export default function LearnSwedishFastPage() {
                 </tr>
               </thead>
               <tbody className="align-top">
-                <tr className="border-b border-navy-700">
-                  <td className="py-3 pr-4 font-bold text-accent">30</td>
+                <tr className="border-b border-hairline">
+                  <td className="py-3 pr-4 font-bold text-glow">30</td>
                   <td className="py-3 pr-4">
                     Introduce yourself, order, ask prices and directions using
                     your frames
@@ -425,8 +423,8 @@ export default function LearnSwedishFastPage() {
                   </td>
                   <td className="py-3">Past tense; ten more frames</td>
                 </tr>
-                <tr className="border-b border-navy-700">
-                  <td className="py-3 pr-4 font-bold text-accent">60</td>
+                <tr className="border-b border-hairline">
+                  <td className="py-3 pr-4 font-bold text-glow">60</td>
                   <td className="py-3 pr-4">
                     Talk about your day, your work and your plans across tenses
                   </td>
@@ -438,7 +436,7 @@ export default function LearnSwedishFastPage() {
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-3 pr-4 font-bold text-accent">90</td>
+                  <td className="py-3 pr-4 font-bold text-glow">90</td>
                   <td className="py-3 pr-4">
                     Hold a ten-minute conversation; handle shops, cafés and
                     small talk entirely in Swedish
@@ -511,12 +509,10 @@ export default function LearnSwedishFastPage() {
             scrolling — is where your plans usually die, put the scroll to
             work instead. Swescroll locks your time-eating apps behind those
             same flashcards: every correct card earns app time, 8,400+ words
-            from A1 to C2, on iPhone.
+            from A1 to C2, on iPhone and Android.
           </p>
           <p className="!mt-8">
-            <AppStoreButton location="article_closing">
-              Start learning on the App Store
-            </AppStoreButton>
+            <StoreButtonPair location="article_closing" />
           </p>
         </article>
       </main>

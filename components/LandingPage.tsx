@@ -9,7 +9,6 @@ import WhyItSticks from "@/components/WhyItSticks";
 import WhatsInside from "@/components/WhatsInside";
 import PrivacySection from "@/components/PrivacySection";
 import Pricing from "@/components/Pricing";
-import WaitlistSection from "@/components/WaitlistSection";
 import Footer from "@/components/Footer";
 
 /**
@@ -22,8 +21,8 @@ export default async function LandingPage({ source }: { source?: string }) {
   const requestHeaders = await headers();
   const ua = requestHeaders.get("user-agent");
   const platform = detectPlatform(ua);
-  // Only iOS visitors get the notice — for Android the hero steers to the
-  // waitlist form, which works fine inside these webviews.
+  // Only iOS visitors get the notice: Play links open the Play app from
+  // inside these webviews, App Store links silently fail.
   const inAppBrowser = platform === "ios" ? detectInAppBrowser(ua) : null;
   const lockedApp = lockedAppFor(source);
   const hero = heroFor(source);
@@ -44,7 +43,6 @@ export default async function LandingPage({ source }: { source?: string }) {
         <WhatsInside />
         <PrivacySection />
         <Pricing platform={platform} />
-        <WaitlistSection platform={platform} />
       </main>
       <Footer />
     </>

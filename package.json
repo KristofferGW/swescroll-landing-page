@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "civics": "node scripts/build-civics.mjs",
+    "mailerlite:setup": "node --env-file=.env.local scripts/mailerlite-setup.mjs"
   },
   "dependencies": {
     "@upstash/redis": "^1.38.2",

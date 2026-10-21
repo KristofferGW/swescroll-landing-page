@@ -31,7 +31,7 @@ export default function WhatsInside() {
     >
       <h2
         id="inside-heading"
-        className="font-display text-3xl font-extrabold md:text-5xl"
+        className="font-display text-3xl font-bold md:text-5xl"
       >
         8,400+ words. A1 to C2.
       </h2>
@@ -40,17 +40,18 @@ export default function WhatsInside() {
         {FEATURES.map((f) => (
           <div
             key={f.title}
-            className="rounded-3xl border border-navy-700 bg-navy-900/50 p-7"
+            className="rounded-3xl border border-hairline bg-raised/60 p-7"
           >
-            <h3 className="font-display text-xl font-extrabold">{f.title}</h3>
+            <h3 className="text-xl font-bold">{f.title}</h3>
             <p className="mt-2 leading-relaxed text-muted">{f.body}</p>
           </div>
         ))}
-        <div className="rounded-3xl border border-accent/30 bg-accent/5 p-7">
-          <h3 className="font-display text-xl font-extrabold text-accent">
+        {/* The civics card takes the poster the civics screen uses. */}
+        <div className="rounded-3xl bg-fjallbla p-7">
+          <h3 className="text-xl font-bold text-ink">
             Aiming for citizenship?
           </h3>
-          <p className="mt-2 leading-relaxed text-muted">
+          <p className="mt-2 leading-relaxed text-ink/80">
             284 civics questions for the Swedish citizenship test — history,
             democracy, law, traditions — woven into your sessions, with English
             one tap away.
@@ -58,9 +59,9 @@ export default function WhatsInside() {
         </div>
       </div>
 
-      <div className="mt-12 grid items-center gap-10 rounded-3xl border border-navy-700 bg-navy-900/50 p-8 md:grid-cols-[1fr_260px] md:p-12">
+      <div className="mt-12 grid items-center gap-10 rounded-3xl border border-hairline bg-raised/60 p-8 md:grid-cols-[1fr_260px] md:p-12">
         <div>
-          <h3 className="font-display text-2xl font-extrabold md:text-3xl">
+          <h3 className="font-display text-2xl font-bold md:text-3xl">
             The citizenship track
           </h3>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
@@ -80,7 +81,7 @@ export default function WhatsInside() {
             width={1170}
             height={2532}
             sizes="240px"
-            className="rounded-[2rem] border border-navy-700 shadow-2xl shadow-black/50"
+            className="rounded-[2rem] border border-hairline shadow-2xl shadow-black/50"
           />
         </div>
       </div>

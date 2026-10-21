@@ -26,8 +26,9 @@ export default function HowItWorks({
 }) {
   return (
     <section className="mx-auto w-full max-w-6xl px-6 py-20" aria-labelledby="how-heading">
-      <h2 id="how-heading" className="font-display text-3xl font-extrabold md:text-5xl">
-        1 flashcard = 30 seconds.
+      {/* Earned time is mint wherever it shows, the way it is in the app. */}
+      <h2 id="how-heading" className="font-display text-3xl font-bold md:text-5xl">
+        1 flashcard = <span className="text-time">30 seconds</span>.
       </h2>
       <p className="mt-4 max-w-2xl text-lg text-muted">
         Answer right, earn scroll time. Run out, and the lock returns —
@@ -39,14 +40,14 @@ export default function HowItWorks({
           {STEPS.map((step, i) => (
             <li
               key={step.title}
-              className="rounded-3xl border border-navy-700 bg-navy-900/50 p-7"
+              className="rounded-3xl border border-hairline bg-raised/60 p-7"
             >
               <div className="flex items-baseline gap-4">
-                <span className="font-display text-2xl font-black text-accent">
+                <span className="text-2xl font-bold text-glow">
                   {i + 1}
                 </span>
                 <div>
-                  <h3 className="font-display text-xl font-extrabold">
+                  <h3 className="text-xl font-bold">
                     {step.title}
                   </h3>
                   <p className="mt-2 leading-relaxed text-muted">
@@ -56,7 +57,8 @@ export default function HowItWorks({
               </div>
             </li>
           ))}
-          <li className="rounded-3xl border border-accent/30 bg-accent/5 p-7">
+          {/* A poster: one flat colour, the way a card is in the app. */}
+          <li className="rounded-3xl bg-granskog p-7">
             <p className="leading-relaxed text-ink">
               You can bank at most 60 minutes. Adding an app to the blocklist is
               instant — removing one takes 24 hours. That asymmetry is
@@ -71,7 +73,7 @@ export default function HowItWorks({
             width={1170}
             height={2532}
             sizes="(max-width: 768px) 280px, 300px"
-            className="rounded-[2.2rem] border border-navy-700 shadow-2xl shadow-black/50"
+            className="rounded-[2.2rem] border border-hairline shadow-2xl shadow-black/50"
           />
         </div>
       </div>
