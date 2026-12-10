@@ -7,9 +7,8 @@ type Variant = "primary" | "secondary";
 
 /**
  * The app's chunky button, rebuilt in CSS: a yellow face sitting on a darker
- * edge of itself, which sinks onto that edge under the finger (see
- * DuoButtonStyle in ../swescroll/App/DesignSystem.swift). Radius 16 like the
- * app, not a pill.
+ * edge of itself, which sinks onto that edge under the finger. Radius 16
+ * like the app, not a pill.
  */
 const CLASS: Record<Variant, string> = {
   primary:

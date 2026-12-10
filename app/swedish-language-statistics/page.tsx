@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE_URL } from "@/lib/config";
+import { SITE_URL, SUPPORT_EMAIL } from "@/lib/config";
 import {
   ARTICLES,
   articleDescription,
@@ -10,7 +10,8 @@ import {
 import { StoreButtonPair } from "@/components/StoreButtons";
 import Footer from "@/components/Footer";
 import InAppBrowserNotice from "@/components/InAppBrowserNotice";
-import ArticleAnalytics from "../learn-swedish-fast/ArticleAnalytics";
+import ArticleAnalytics from "@/components/ArticleAnalytics";
+import JsonLd from "@/components/JsonLd";
 import {
   LAST_VERIFIED,
   SECTIONS,
@@ -110,12 +111,7 @@ export default function SwedishLanguageStatisticsPage() {
     <>
       <ArticleAnalytics page="swedish-language-statistics" />
       <InAppBrowserNotice />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={jsonLd} />
       <main className="mx-auto w-full max-w-3xl px-6 py-16">
         <Link href="/" className="text-sm text-muted hover:text-glow">
           ← swescroll.com
@@ -243,8 +239,11 @@ export default function SwedishLanguageStatisticsPage() {
           </p>
           <p>
             Found an error, or a newer primary figure? Email{" "}
-            <a href="mailto:info@tinywave.io" className="text-ink hover:text-glow">
-              info@tinywave.io
+            <a
+              href={`mailto:${SUPPORT_EMAIL}`}
+              className="text-ink hover:text-glow"
+            >
+              {SUPPORT_EMAIL}
             </a>{" "}
             and we will fix it and credit you.
           </p>

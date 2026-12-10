@@ -77,7 +77,7 @@ export default function WhatsInside() {
         <div className="mx-auto w-full max-w-[240px]">
           <Image
             src="/screenshots/8citizenship.PNG"
-            alt="A Swescroll civics question in Swedish with English translation: what is Sweden's northernmost point, with four answer options."
+            alt="A Swescroll civics question in Swedish: where in Europe is Sweden, with four answer options and a button to show English."
             width={1170}
             height={2532}
             sizes="240px"

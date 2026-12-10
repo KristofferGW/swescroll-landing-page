@@ -1,9 +1,8 @@
 @import "tailwindcss";
 
 /*
- * Kvällsljus — the app's graphic profile, ported from
- * ../swescroll/design/STYLE.md and App/DesignSystem.swift. The values are
- * the same hexes the app ships; keep them in step when the app's change.
+ * Kvällsljus — the graphic profile of the Swescroll app. The values are the
+ * same hexes the app ships; keep them in step when the app's change.
  *
  * Three rules carry over: the Swedish word is the hero (Fraunces, the one
  * display face), yellow is only the thing to tap next, and earned time is

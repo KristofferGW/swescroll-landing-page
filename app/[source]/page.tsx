@@ -14,9 +14,7 @@ export const metadata: Metadata = {
 
 export default async function SourceLandingPage({
   params,
-}: {
-  params: Promise<{ source: string }>;
-}) {
+}: PageProps<"/[source]">) {
   const { source } = await params;
   if (!isTrafficSource(source)) notFound();
 
