@@ -10,7 +10,8 @@ import {
 import { StoreButtonPair } from "@/components/StoreButtons";
 import Footer from "@/components/Footer";
 import InAppBrowserNotice from "@/components/InAppBrowserNotice";
-import ArticleAnalytics from "../learn-swedish-fast/ArticleAnalytics";
+import ArticleAnalytics from "@/components/ArticleAnalytics";
+import JsonLd from "@/components/JsonLd";
 import {
   BY_CITY,
   BY_HOUR,
@@ -152,12 +153,7 @@ export default function SwedishSubwayNoisePollPage() {
     <>
       <ArticleAnalytics page="subway-noise-poll" />
       <InAppBrowserNotice />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={jsonLd} />
       <main className="mx-auto w-full max-w-3xl px-6 py-16">
         <Link href="/" className="text-sm text-muted hover:text-glow">
           ← swescroll.com

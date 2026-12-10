@@ -1,9 +1,8 @@
 /**
  * Kvällsljus in plain hexes, for the images we generate server-side
  * (`opengraph-image.tsx`, the Pinterest pins). The CSS side of the same
- * palette lives in `app/globals.css`; both mirror `DS.Palette` and
- * `DS.Poster` in ../swescroll/App/DesignSystem.swift, so when the app's
- * colours move, these three move together.
+ * palette lives in `app/globals.css`; both mirror the app's design system,
+ * so when the app's colours move, these move together.
  *
  * The rules travel with the colours: yellow is only the thing to tap next,
  * earned time is always mint, and a poster is one flat colour — never a

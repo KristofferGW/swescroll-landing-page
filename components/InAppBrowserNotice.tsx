@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import {
   detectInAppBrowser,
   detectPlatform,
@@ -14,6 +14,14 @@ const COPY: Record<InAppBrowser, { name: string; menuItem: string }> = {
     menuItem: "Open in external browser",
   },
 };
+
+// The user agent never changes during a visit, so there is nothing to watch.
+const subscribe = () => () => {};
+
+function detectOnClient(): InAppBrowser | null {
+  const ua = navigator.userAgent;
+  return detectPlatform(ua) === "ios" ? detectInAppBrowser(ua) : null;
+}
 
 /**
  * Floating notice for iOS visitors inside the TikTok or Instagram in-app
@@ -29,16 +37,9 @@ export default function InAppBrowserNotice({
 }: {
   browser?: InAppBrowser | null;
 }) {
-  const [detected, setDetected] = useState<InAppBrowser | null>(
-    browser ?? null,
-  );
+  const onClient = useSyncExternalStore(subscribe, detectOnClient, () => null);
   const [dismissed, setDismissed] = useState(false);
-
-  useEffect(() => {
-    if (browser === undefined && detectPlatform(navigator.userAgent) === "ios") {
-      setDetected(detectInAppBrowser(navigator.userAgent));
-    }
-  }, [browser]);
+  const detected = browser === undefined ? onClient : browser;
 
   if (!detected || dismissed) return null;
   const copy = COPY[detected];
@@ -53,7 +54,7 @@ export default function InAppBrowserNotice({
           aria-hidden="true"
           className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-glow/15"
         >
-          <svg width="16" height="4" viewBox="0 0 16 4" fill="#FFC93C">
+          <svg width="16" height="4" viewBox="0 0 16 4" className="fill-action">
             <circle cx="2" cy="2" r="1.7" />
             <circle cx="8" cy="2" r="1.7" />
             <circle cx="14" cy="2" r="1.7" />

@@ -1,85 +1,14 @@
-import { ImageResponse } from "next/og";
-import { BACKDROP, KV } from "@/lib/kvallsljus";
-import { OG_DISPLAY, OG_FONTS, OG_SANS } from "@/lib/og-font";
+import { ogCard, OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og-card";
 
 export const alt = "9 Ways to Learn Swedish Fast (Without Moving to Sweden)";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const size = OG_SIZE;
+export const contentType = OG_CONTENT_TYPE;
 
 export default function OgImage() {
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          padding: "80px",
-          background: BACKDROP,
-          color: KV.ink,
-          fontFamily: OG_SANS,
-        }}
-      >
-        <div
-          style={{
-            fontSize: 28,
-            fontWeight: 700,
-            letterSpacing: "0.18em",
-            textTransform: "uppercase",
-            color: KV.glow,
-          }}
-        >
-          Learn Swedish fast
-        </div>
-        <div
-          style={{
-            marginTop: 36,
-            fontSize: 88,
-            fontWeight: 700,
-            fontFamily: OG_DISPLAY,
-            lineHeight: 1.08,
-          }}
-        >
-          9 Ways to Learn Swedish Fast
-        </div>
-        <div
-          style={{
-            marginTop: 28,
-            fontSize: 38,
-            color: KV.muted,
-            maxWidth: 950,
-          }}
-        >
-          Real speaking ability in about 90 minutes a day — no move to
-          Stockholm needed.
-        </div>
-        <div
-          style={{
-            marginTop: 56,
-            display: "flex",
-            alignItems: "center",
-            gap: 24,
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              background: KV.action,
-              color: KV.inkDark,
-              borderRadius: 16,
-              padding: "18px 40px",
-              fontSize: 32,
-              fontWeight: 700,
-            }}
-          >
-            Swescroll
-          </div>
-          <div style={{ fontSize: 30, color: KV.muted }}>swescroll.com</div>
-        </div>
-      </div>
-    ),
-    { ...size, fonts: OG_FONTS },
-  );
+  return ogCard({
+    kicker: "Learn Swedish fast",
+    headline: "9 Ways to Learn Swedish Fast",
+    headlineSize: 76,
+    body: "Real speaking ability in about 90 minutes a day — no move to Stockholm needed.",
+  });
 }

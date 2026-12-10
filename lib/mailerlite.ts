@@ -1,3 +1,4 @@
+import "server-only";
 /**
  * MailerLite client for quiz leads. Server-only: reads MAILERLITE_API_KEY
  * and MAILERLITE_GROUP_ID from the environment, never from client code.
@@ -56,7 +57,8 @@ export async function addQuizLead(lead: QuizLead): Promise<LeadResult> {
     });
     if (res.status === 201) return { ok: true, created: true };
     if (res.status === 200) return { ok: true, created: false };
-    console.error("mailerlite: rejected lead", res.status, await res.text());
+    // Status only: the response body can echo the address back.
+    console.error("mailerlite: rejected lead", res.status);
     return { ok: false, reason: "rejected" };
   } catch (err) {
     console.error("mailerlite: request failed", err);

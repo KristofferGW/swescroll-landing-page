@@ -72,7 +72,7 @@ export default function Hero({
           alt={hero.alt}
           width={1170}
           height={2532}
-          priority
+          preload
           sizes="(max-width: 768px) 300px, 340px"
           className="rounded-[2.2rem] border border-hairline shadow-2xl shadow-black/50"
         />

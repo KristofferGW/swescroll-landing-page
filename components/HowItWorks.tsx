@@ -69,7 +69,7 @@ export default function HowItWorks({
         <div className="mx-auto w-full max-w-[280px] md:max-w-none">
           <Image
             src="/screenshots/2flashcardminute.PNG"
-            alt="A Swescroll study session: the word 'inrikesminister' answered correctly, earning 30 seconds of app time."
+            alt="A Swescroll study session: the word 'kvällsmål' answered correctly, earning 30 seconds of app time."
             width={1170}
             height={2532}
             sizes="(max-width: 768px) 280px, 300px"

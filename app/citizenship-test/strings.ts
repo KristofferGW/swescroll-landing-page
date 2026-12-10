@@ -65,6 +65,7 @@ export const STRINGS = {
       offer: "Your reward: an extended free trial, unlocked with this link.",
       redeem: "Claim your extended free trial",
       codeLabel: "Offer code",
+      download: "Download on the App Store",
       appStore: "Or download on the App Store",
       emailNote: "We've also emailed you the link.",
     },

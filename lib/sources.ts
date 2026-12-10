@@ -23,7 +23,7 @@ export const DEFAULT_HEADLINE = "Social media apps are locked.";
 
 const DEFAULT_HERO: HeroImage = {
   src: "/screenshots/1tiktokislocked.PNG",
-  alt: "Swescroll lock screen: TikTok is locked. Answer Swedish flashcards to earn app time — or spend time you've already earned.",
+  alt: "Swescroll lock screen: TikTok is locked. Answer Swedish flashcards to earn app time, or borrow 10 minutes and pay it back with cards.",
 };
 
 // Used when a source renames the locked app but has no capture of its own —

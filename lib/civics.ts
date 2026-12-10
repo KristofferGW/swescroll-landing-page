@@ -1,3 +1,4 @@
+import "server-only";
 import data from "./civics-data.json";
 
 /**

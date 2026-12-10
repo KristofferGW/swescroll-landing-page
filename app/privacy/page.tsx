@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { APP_PRIVACY_URL, SUPPORT_EMAIL } from "@/lib/config";
 import Footer from "@/components/Footer";
 
@@ -12,9 +13,9 @@ export default function PrivacyPage() {
   return (
     <>
       <main className="mx-auto w-full max-w-3xl px-6 py-16">
-        <a href="/" className="text-sm text-muted hover:text-glow">
+        <Link href="/" className="text-sm text-muted hover:text-glow">
           ← swescroll.com
-        </a>
+        </Link>
         <h1 className="mt-6 font-display text-4xl font-bold md:text-5xl">
           Privacy policy
         </h1>

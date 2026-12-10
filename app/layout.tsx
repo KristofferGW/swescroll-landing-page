@@ -9,10 +9,10 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-// The app's one display face: Fraunces, cut soft (SOFT 100, WONK 0). The
-// same static instances the iOS and Android apps ship
-// (../swescroll/Resources/Fonts, OFL — fonts/OFL-Fraunces.txt), so a
-// headline here is set in the face the Swedish word is set in. The browser
+// The app's one display face: Fraunces, cut soft (SOFT 100, WONK 0), the
+// same static instances the iOS and Android apps ship (OFL — see
+// fonts/OFL-Fraunces.txt), so a headline here is set in the face the
+// Swedish word is set in. The browser
 // gets the woff2 pair; the .ttf next to it is for the generated images,
 // which Satori reads (lib/og-font.ts).
 const fraunces = localFont({
@@ -58,6 +58,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // Next 16 no longer suspends smooth scrolling on route changes by itself.
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${fraunces.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>

@@ -10,7 +10,8 @@ import {
 import { StoreButtonPair } from "@/components/StoreButtons";
 import Footer from "@/components/Footer";
 import InAppBrowserNotice from "@/components/InAppBrowserNotice";
-import ArticleAnalytics from "./ArticleAnalytics";
+import ArticleAnalytics from "@/components/ArticleAnalytics";
+import JsonLd from "@/components/JsonLd";
 
 const article = ARTICLES["learn-swedish-fast"];
 
@@ -142,16 +143,11 @@ export default function LearnSwedishFastPage() {
       <ArticleAnalytics page="learn-swedish-fast" />
       {/* No browser prop: this page is static, so the notice self-detects */}
       <InAppBrowserNotice />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={jsonLd} />
       <main className="mx-auto w-full max-w-3xl px-6 py-16">
-        <a href="/" className="text-sm text-muted hover:text-glow">
+        <Link href="/" className="text-sm text-muted hover:text-glow">
           ← swescroll.com
-        </a>
+        </Link>
         <h1 className="mt-6 font-display text-4xl font-bold leading-tight md:text-5xl">
           9 Ways to Learn Swedish Fast (Without Moving to Sweden)
         </h1>
