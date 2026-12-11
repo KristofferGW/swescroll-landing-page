@@ -15,7 +15,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: article.modifiedTime ?? article.publishedTime,
       priority: 0.8,
     })),
-    { url: `${SITE_URL}/citizenship-test`, priority: 0.8 },
     { url: `${SITE_URL}/privacy`, priority: 0.3 },
   ];
 }

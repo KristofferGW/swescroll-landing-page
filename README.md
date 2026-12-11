@@ -19,7 +19,6 @@ Deployed on Vercel.
 | --- | --- | --- |
 | `/` | Dynamic | Landing page. The store button matches the visitor's platform. |
 | `/[source]` | Dynamic | The same page under an attribution URL such as `/pinterest`. |
-| `/citizenship-test` | Dynamic | Ten random civics questions, then an email form. |
 | `/learn-swedish-fast` | Static | Article, with Pinterest images generated at build time. |
 | `/swedish-language-statistics` | Static | Sourced statistics, rendered from one data module. |
 | `/subway-noise-poll` | Static | A joke poll. |
@@ -35,11 +34,6 @@ detect on the client instead. See [`LandingPage.tsx`](components/LandingPage.tsx
 **In-app browsers get special treatment.** App Store links fail silently inside
 TikTok's and Instagram's iOS browsers, so those visitors see a notice telling
 them how to get out. See [`InAppBrowserNotice.tsx`](components/InAppBrowserNotice.tsx).
-
-**The quiz form is a Server Action.** [`actions.ts`](app/citizenship-test/actions.ts)
-validates on the server and only then talks to MailerLite. Modules that touch
-secrets import `server-only`, so pulling one into a Client Component breaks the
-build.
 
 **Articles have one source of truth.** An entry in [`lib/articles.ts`](lib/articles.ts)
 produces the Open Graph tags, Twitter card, canonical link, JSON-LD and sitemap
@@ -59,7 +53,7 @@ npm install
 npm run dev
 ```
 
-It runs without any configuration. To turn on analytics and the quiz emails,
+It runs without any configuration. To turn on analytics,
 copy [`.env.example`](.env.example) to `.env.local` and fill it in.
 
 | Command | Does |
@@ -68,7 +62,6 @@ copy [`.env.example`](.env.example) to `.env.local` and fill it in.
 | `npm run build` | Production build |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Generates route types, then runs TypeScript |
-| `npm run civics` | Rebuilds the quiz questions from `data/civics.csv` |
 
 ## Licence
 

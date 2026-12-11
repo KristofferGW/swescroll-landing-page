@@ -19,9 +19,6 @@ export default function Footer() {
           >
             Swedish language statistics 2026
           </Link>
-          <Link href="/citizenship-test" className="text-ink hover:text-glow">
-            Swedish citizenship test quiz
-          </Link>
           <Link
             href="/subway-noise-poll"
             className="text-ink hover:text-glow"

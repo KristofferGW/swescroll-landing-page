@@ -18,6 +18,12 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/**/opengraph-image": ["./fonts/*.ttf"],
   },
+  async redirects() {
+    return [
+      // The quiz is gone, but links to it are still out on social media.
+      { source: "/citizenship-test", destination: "/", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
