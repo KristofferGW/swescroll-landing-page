@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Privacy policy — swescroll.com",
   description:
-    "How swescroll.com handles the Android waitlist, the citizenship quiz emails and site analytics. The Swescroll app has its own privacy policy.",
+    "How swescroll.com handles the Android waitlist and site analytics. The Swescroll app has its own privacy policy.",
 };
 
 export default function PrivacyPage() {
@@ -19,7 +19,7 @@ export default function PrivacyPage() {
         <h1 className="mt-6 font-display text-4xl font-bold md:text-5xl">
           Privacy policy
         </h1>
-        <p className="mt-3 text-sm text-muted">Last updated: 21 September 2026</p>
+        <p className="mt-3 text-sm text-muted">Last updated: 11 December 2026</p>
 
         <div className="mt-10 flex flex-col gap-10 leading-relaxed text-muted [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ink">
           <section>
@@ -78,41 +78,13 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2>The citizenship quiz</h2>
-            <p className="mt-3">
-              If you leave your email on the citizenship practice quiz to see
-              your answers, we store your email address, your score, and which
-              link brought you to the quiz. We use it to send you the answers,
-              your offer code for the Swescroll app, and a short series of
-              emails about learning Swedish. Every email has an unsubscribe
-              link, and unsubscribing stops all of them.
-            </p>
-            <p className="mt-3">
-              The legal basis is your consent — the checkbox you tick before
-              submitting. Addresses are stored with MailerLite (MailerLite
-              Limited, hosted in the European Union), which sends the emails
-              on our behalf. We keep your address until you unsubscribe or ask
-              us to delete it by emailing{" "}
-              <a
-                href={`mailto:${SUPPORT_EMAIL}`}
-                className="underline hover:text-glow"
-              >
-                {SUPPORT_EMAIL}
-              </a>
-              . We don&apos;t share the list with anyone else.
-            </p>
-          </section>
-
-          <section>
             <h2>Analytics</h2>
             <p className="mt-3">
               We use PostHog (EU cloud, hosted in the European Union) to
               understand how the site is used: page views, which platform
-              visitors are on (iPhone, Android, or desktop), clicks on the App
-              Store and Google Play links, and on the citizenship
-              quiz: starts, scores, shares and email submissions as counts,
-              tagged with which link brought you there. Your email address is
-              never included in analytics data.
+              visitors are on (iPhone, Android, or desktop), and
+              clicks on the App Store and Google Play links. Your email address
+              is never included in analytics data.
             </p>
             <p className="mt-3">
               Analytics runs without cookies or any persistent identifiers —
@@ -133,7 +105,7 @@ export default function PrivacyPage() {
               Under the GDPR you can ask us what we hold about you, ask us to
               correct it, ask us to delete it, or withdraw your consent. For
               this site, what we could hold about you is at most your email
-              address and a quiz score. Email{" "}
+              address from the waitlist. Email{" "}
               <a
                 href={`mailto:${SUPPORT_EMAIL}`}
                 className="underline hover:text-glow"
